@@ -1,0 +1,41 @@
+seed: 42
+data:
+  base_dir: "./data/mvtec-ad"
+  val_split: 0.2
+  batch_size: 16
+  categories:
+    - bottle
+    - cable
+    - capsule
+    - carpet
+    - grid
+    - hazelnut
+    - leather
+    - metal_nut
+    - pill
+    - screw
+    - tile
+    - toothbrush
+    - transistor
+    - wood
+    - zipper
+
+model:
+  name: "resnet18"
+  pretrained: true
+  device: "auto"
+
+memory_bank:
+  sampling_method: "full"   # full | random | coreset
+  ratio: 1.0
+  coreset_proj_dim: 128
+
+scoring:
+  backend: "faiss_flat"     # torch | faiss_flat | faiss_ivf | faiss_hnsw
+  threshold_percentile: 95.0
+  chunk_size: 1024
+
+tracking:
+  enabled: true
+  tracking_uri: "sqlite:///./mlruns/mlflow.db"
+  experiment_name: "VisionGuard"

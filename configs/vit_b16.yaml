@@ -1,0 +1,13 @@
+seed: 42
+model:
+  name: "vit_b16"
+  input_size: [224, 224]
+  embed_dim: 768
+  grid_size: [14, 14]
+  pretrained: true
+memory_bank:
+  sampling_method: "full"
+  ratio: 1.0
+scoring:
+  backend: "faiss_flat"
+  threshold_percentile: 95.0

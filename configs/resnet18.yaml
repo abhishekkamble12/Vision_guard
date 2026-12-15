@@ -1,0 +1,14 @@
+seed: 42
+model:
+  name: "resnet18"
+  input_size: [128, 128]
+  embed_dim: 384
+  grid_size: [16, 16]
+  pretrained: true
+  layers: ["layer2", "layer3"]
+memory_bank:
+  sampling_method: "full"
+  ratio: 1.0
+scoring:
+  backend: "faiss_flat"
+  threshold_percentile: 95.0
